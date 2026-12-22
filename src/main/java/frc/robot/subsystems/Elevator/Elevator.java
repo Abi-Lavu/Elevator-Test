@@ -1,5 +1,7 @@
 package frc.robot.subsystems.Elevator;
 
+import java.util.function.DoubleSupplier;
+
 import com.ctre.phoenix.motorcontrol.InvertType;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
@@ -10,13 +12,14 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class Elevator extends SubsystemBase{
     private final TalonFX motor1 = new TalonFX(Constants.elevatorConstants.kmotor1id);
     private final TalonFX motor2 = new TalonFX(Constants.elevatorConstants.kmotor2id);
-    
+
     TalonFXConfiguration motor1configs = new TalonFXConfiguration();
     TalonFXConfiguration motor2configs = new TalonFXConfiguration();
 
@@ -28,6 +31,29 @@ public class Elevator extends SubsystemBase{
 
     final MotionMagicVoltage motor1request = new MotionMagicVoltage(0);
     final MotionMagicVoltage motor2request = new MotionMagicVoltage(0);
+
+    public enum WantedState{
+        STOWED, // 0
+        HOLDING, // 24
+        MOVING // Anywhere else
+    }
+
+    public enum CurrentState{
+        STOWED,
+        HOLDING,
+        MOVING
+    }
+
+    public WantedState wantedState = WantedState.STOWED;
+    public CurrentState currentState = CurrentState.STOWED;
+
+    private double targetPosition = 24;
+    private double toleranceTargetPosition = 0.5;
+    private double tolerancevelocityRPS = 5;
+    private static final double gearRatio = 5.0;
+    private static final double drumDiamaterInches = 1.75;
+    private static final double cascadeMultiplier = 2.0;
+    private static final double motorRotationsPerInch = gearRatio / (Math.PI * drumDiamaterInches * cascadeMultiplier);
 
     public Elevator(){
         slot0motor1Configs.kG = 0.3;
@@ -50,13 +76,50 @@ public class Elevator extends SubsystemBase{
         motor2MotionMagicConfigs.MotionMagicCruiseVelocity = 60;
         motor2MotionMagicConfigs.MotionMagicAcceleration = 100;
 
+        motor1configs.Feedback.SensorToMechanismRatio = motorRotationsPerInch;
+        motor2configs.Feedback.SensorToMechanismRatio = motorRotationsPerInch;
         motor1configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
         motor2configs.MotorOutput.NeutralMode = NeutralModeValue.Brake;
-
+        motor2configs.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
         motor1.getConfigurator().apply(motor1configs);
         motor2.getConfigurator().apply(motor2configs);
-
         
     }
-    
+    @Override 
+    public void periodic(){
+        SmartDashboard.putNumber("Motor1", motor1.getPosition().getValueAsDouble());
+        SmartDashboard.putNumber("Motor2", motor2.getPosition().getValueAsDouble());
+
+
+    }
+
+    public void reset(){
+        motor1.setPosition(0);
+        motor2.setPosition(0);
+    }
+
+    public double getMotor1Position(){
+        return motor1.getPosition().getValueAsDouble(); 
+    }
+    public double getMotor2Position(){
+        return motor2.getPosition().getValueAsDouble();
+    }
+    public void setMotionMagicMotor1Up(){
+        motor1.setControl(motor1request.withPosition(targetPosition));
+    }
+    public void setMotionMagicMotor2Up(){
+        motor2.setControl(motor2request.withPosition(targetPosition));
+    }
+    public void setMotionMagicMotor1Down(){
+        motor1.setControl(motor1request.withPosition(0));
+    }
+    public void setMotionMagicMotor2Down(){
+        motor2.setControl(motor2request.withPosition(0));
+    }
+    public boolean isAtPosition(){
+        return Math.abs((motor1.getPosition().getValueAsDouble() - targetPosition)) < toleranceTargetPosition; 
+    }
+    public boolean isAtHome(){
+        return Math.abs((motor1.getPosition().getValueAsDouble()) - 0) < toleranceTargetPosition;
+    }
 }
