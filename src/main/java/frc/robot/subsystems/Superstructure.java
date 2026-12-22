@@ -1,9 +1,10 @@
 package frc.robot.subsystems;
 
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.Elevator.Elevator;
 import frc.robot.subsystems.Elevator.Endeffector;
 
-public class Superstructure {
+public class Superstructure extends SubsystemBase{
     public enum SuperstructureWantedState{
         IDLE,
         MOVING,

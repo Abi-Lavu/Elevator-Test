@@ -16,4 +16,10 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+  public static class elevatorConstants{
+    public static final int kmotor1id = 1;
+    public static final int kmotor2id = 2;
+
+  }
 }
