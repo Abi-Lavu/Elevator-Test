@@ -54,6 +54,7 @@ public class Elevator extends SubsystemBase{
     private static final double drumDiamaterInches = 1.75;
     private static final double cascadeMultiplier = 2.0;
     private static final double motorRotationsPerInch = gearRatio / (Math.PI * drumDiamaterInches * cascadeMultiplier);
+    
 
     public Elevator(){
         slot0motor1Configs.kG = 0.3;
@@ -89,7 +90,8 @@ public class Elevator extends SubsystemBase{
     public void periodic(){
         SmartDashboard.putNumber("Motor1", motor1.getPosition().getValueAsDouble());
         SmartDashboard.putNumber("Motor2", motor2.getPosition().getValueAsDouble());
-
+        handleStates();
+        applyStates();
 
     }
 
@@ -122,4 +124,47 @@ public class Elevator extends SubsystemBase{
     public boolean isAtHome(){
         return Math.abs((motor1.getPosition().getValueAsDouble()) - 0) < toleranceTargetPosition;
     }
+    private void handleStates(){
+        switch(wantedState){
+            case STOWED:
+                currentState = currentState.STOWED;
+                break;
+            case HOLDING:
+                currentState = currentState.HOLDING;
+                break;
+            case MOVING:
+                currentState = currentState.MOVING;
+                break;
+        }   
+
+    }
+    private void applyStates(){
+        switch(currentState){
+            case STOWED:
+                setMotionMagicMotor1Down();
+                setMotionMagicMotor2Down();
+                break;
+            case HOLDING:
+                setMotionMagicMotor1Up();
+                setMotionMagicMotor2Up();
+                break;
+            case MOVING:
+                if (isAtHome()){
+                setMotionMagicMotor1Up();
+                setMotionMagicMotor2Up();
+                } else {
+                setMotionMagicMotor1Down();
+                setMotionMagicMotor2Down();
+                }
+                break;
+        }
+    }
+
+
+
+
+
+
+
+
 }
