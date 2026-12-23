@@ -17,8 +17,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class Elevator extends SubsystemBase{
-    private final TalonFX motor1 = new TalonFX(Constants.elevatorConstants.kmotor1id);
-    private final TalonFX motor2 = new TalonFX(Constants.elevatorConstants.kmotor2id);
+    public final TalonFX motor1 = new TalonFX(Constants.elevatorConstants.kmotor1id);
+    public final TalonFX motor2 = new TalonFX(Constants.elevatorConstants.kmotor2id);
 
     TalonFXConfiguration motor1configs = new TalonFXConfiguration();
     TalonFXConfiguration motor2configs = new TalonFXConfiguration();
@@ -35,21 +35,25 @@ public class Elevator extends SubsystemBase{
     public enum WantedState{
         STOWED, // 0
         HOLDING, // 24
-        MOVING // Anywhere else
+        MOVINGUP,
+        MOVINGDOWN 
     }
 
     public enum CurrentState{
         STOWED,
         HOLDING,
-        MOVING
+        MOVINGUP,
+        MOVINGDOWN
     }
 
     public WantedState wantedState = WantedState.STOWED;
     public CurrentState currentState = CurrentState.STOWED;
 
-    private double targetPosition = 24;
-    private double toleranceTargetPosition = 0.5;
-    private double tolerancevelocityRPS = 5;
+    public double targetPosition = 24;
+    public double toleranceTargetPosition = 0.5;
+    public static void main(String[] args) {
+        
+    } double tolerancevelocityRPS = 5;
     private static final double gearRatio = 5.0;
     private static final double drumDiamaterInches = 1.75;
     private static final double cascadeMultiplier = 2.0;
@@ -94,36 +98,6 @@ public class Elevator extends SubsystemBase{
         applyStates();
 
     }
-
-    public void reset(){
-        motor1.setPosition(0);
-        motor2.setPosition(0);
-    }
-
-    public double getMotor1Position(){
-        return motor1.getPosition().getValueAsDouble(); 
-    }
-    public double getMotor2Position(){
-        return motor2.getPosition().getValueAsDouble();
-    }
-    public void setMotionMagicMotor1Up(){
-        motor1.setControl(motor1request.withPosition(targetPosition));
-    }
-    public void setMotionMagicMotor2Up(){
-        motor2.setControl(motor2request.withPosition(targetPosition));
-    }
-    public void setMotionMagicMotor1Down(){
-        motor1.setControl(motor1request.withPosition(0));
-    }
-    public void setMotionMagicMotor2Down(){
-        motor2.setControl(motor2request.withPosition(0));
-    }
-    public boolean isAtPosition(){
-        return Math.abs((motor1.getPosition().getValueAsDouble() - targetPosition)) < toleranceTargetPosition; 
-    }
-    public boolean isAtHome(){
-        return Math.abs((motor1.getPosition().getValueAsDouble()) - 0) < toleranceTargetPosition;
-    }
     private void handleStates(){
         switch(wantedState){
             case STOWED:
@@ -132,36 +106,47 @@ public class Elevator extends SubsystemBase{
             case HOLDING:
                 currentState = currentState.HOLDING;
                 break;
-            case MOVING:
-                currentState = currentState.MOVING;
+            case MOVINGUP:
+                currentState = currentState.MOVINGUP;
                 break;
+            case MOVINGDOWN:
+                currentState = currentState.MOVINGDOWN;
         }   
 
     }
     private void applyStates(){
         switch(currentState){
             case STOWED:
-                setMotionMagicMotor1Down();
-                setMotionMagicMotor2Down();
+                motor1.setVoltage(0);
+                motor2.setVoltage(0);
                 break;
             case HOLDING:
-                setMotionMagicMotor1Up();
-                setMotionMagicMotor2Up();
+                motor1.setControl(motor1request.withPosition(targetPosition));
+                motor2.setControl(motor2request.withPosition(targetPosition));
                 break;
-            case MOVING:
-                if (isAtHome()){
-                setMotionMagicMotor1Up();
-                setMotionMagicMotor2Up();
-                } else {
-                setMotionMagicMotor1Down();
-                setMotionMagicMotor2Down();
-                }
+            case MOVINGUP:
+                motor1.setControl(motor1request.withPosition(targetPosition));
+                motor2.setControl(motor2request.withPosition(targetPosition));
+                break;
+            case MOVINGDOWN:
+                motor1.setControl(motor1request.withPosition(0));
+                motor2.setControl(motor2request.withPosition(0));
                 break;
         }
     }
 
-
-
+    public void requestStowed(){
+        wantedState = WantedState.STOWED;
+    }
+    public void requestHolding(){
+        wantedState = WantedState.HOLDING;
+    }
+    public void requestMovingUp(){
+        wantedState = WantedState.MOVINGUP;
+    }
+    public void requestMovingDown(){
+        wantedState = WantedState.MOVINGDOWN;
+    }
 
 
 
