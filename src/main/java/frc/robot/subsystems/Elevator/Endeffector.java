@@ -1,5 +1,7 @@
 package frc.robot.subsystems.Elevator;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.ctre.phoenix6.configs.Slot0Configs;
 import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.controls.PositionVoltage;
@@ -49,9 +51,16 @@ public class Endeffector extends SubsystemBase{
     }
     @Override 
     public void periodic(){
-        SmartDashboard.putNumber("ArmMotor", armMotor.getPosition().getValueAsDouble());
         handleStates();
         applyStates();
+        Logger.recordOutput("Arm Motor Position", armMotor.getPosition().getValueAsDouble());
+        Logger.recordOutput("Arm Motor Velocity", armMotor.getVelocity().getValueAsDouble());
+        Logger.recordOutput("Arm Motor Voltage", armMotor.getMotorVoltage().getValueAsDouble());
+        Logger.recordOutput("Target Angle", targetPositionDegreesToRotations);
+        Logger.recordOutput("Wanted State", wantedState);
+        Logger.recordOutput("Current State", currentState);
+        Logger.recordOutput("At home", isArmAtHome());
+        Logger.recordOutput("Is at position", isArmAtTargetPosition());
     }
     public void reset(){
         armMotor.setPosition(0);

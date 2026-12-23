@@ -2,6 +2,8 @@ package frc.robot.subsystems.Elevator;
 
 import java.util.function.DoubleSupplier;
 
+import org.littletonrobotics.junction.Logger;
+
 import com.ctre.phoenix.motorcontrol.InvertType;
 import com.ctre.phoenix.motorcontrol.NeutralMode;
 import com.ctre.phoenix6.configs.MotionMagicConfigs;
@@ -92,10 +94,19 @@ public class Elevator extends SubsystemBase{
     }
     @Override 
     public void periodic(){
-        SmartDashboard.putNumber("Motor1", motor1.getPosition().getValueAsDouble());
-        SmartDashboard.putNumber("Motor2", motor2.getPosition().getValueAsDouble());
         handleStates();
         applyStates();
+        Logger.recordOutput("Motor 1 Position", motor1.getPosition().getValueAsDouble());
+        Logger.recordOutput("Motor 2 Position", motor2.getPosition().getValueAsDouble());
+        Logger.recordOutput("Motor 1 Velocity", motor1.getVelocity().getValueAsDouble());
+        Logger.recordOutput("Motor 2 Velocity", motor2.getVelocity().getValueAsDouble());
+        Logger.recordOutput("Motor 1 Voltage", motor1.getMotorVoltage().getValueAsDouble());
+        Logger.recordOutput("Motor 2 Voltage", motor2.getMotorVoltage().getValueAsDouble());
+        Logger.recordOutput("Target Position", targetPosition);
+        Logger.recordOutput("Wanted State", wantedState);
+        Logger.recordOutput("Current State", currentState);
+        Logger.recordOutput("Is home", isElevatorAtHome());
+        Logger.recordOutput("Is at target", isElevatorAtTargetPosition());
     }
     public boolean isElevatorAtHome(){
         return Math.abs((motor1.getPosition().getValueAsDouble())) < toleranceTargetPosition;

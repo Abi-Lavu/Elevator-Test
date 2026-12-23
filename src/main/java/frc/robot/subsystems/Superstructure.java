@@ -1,10 +1,15 @@
 package frc.robot.subsystems;
 
+import org.littletonrobotics.junction.AutoLog;
+import org.littletonrobotics.junction.Logger;
+
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.subsystems.Elevator.Elevator;
 import frc.robot.subsystems.Elevator.Endeffector;
+import frc.robot.subsystems.Elevator.Elevator.WantedState;
 
 public class Superstructure extends SubsystemBase{
     public enum SuperstructureWantedState{
@@ -29,7 +34,6 @@ public class Superstructure extends SubsystemBase{
     public SuperstructureCurrentState currentState = SuperstructureCurrentState.IDLE;
     private SuperstructureCurrentState previousCurrentState = SuperstructureCurrentState.IDLE;
 
-
     public Superstructure(Elevator elevator, Endeffector endeffector){
         this.elevator = elevator;
         this.endeffector = endeffector;
@@ -39,8 +43,9 @@ public class Superstructure extends SubsystemBase{
     public void periodic(){
         handleStates();
         applyStates();
+        Logger.recordOutput("WantedState", wantedState);
+        Logger.recordOutput("Current State", currentState);
     }
-
 
     private void handleStates(){
         switch (wantedState){
@@ -59,6 +64,7 @@ public class Superstructure extends SubsystemBase{
                 break;
             case EXTENDING:
                 currentState = SuperstructureCurrentState.EXTENDING;
+                break;
         }
     }
     private void applyStates(){
@@ -141,7 +147,7 @@ public class Superstructure extends SubsystemBase{
             requestRetracting();
         });
     }
-    
+
 
 
 
