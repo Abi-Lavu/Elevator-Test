@@ -13,6 +13,7 @@ import frc.robot.subsystems.Elevator.Elevator.CurrentState;
 import frc.robot.subsystems.Elevator.Endeffector;
 import edu.wpi.first.wpilibj.Alert;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.Commands;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -56,13 +57,21 @@ public class RobotContainer {
   }
 
 
-      public void resetEncoders(){
+      public boolean canResetEncoders(){
         if (superstructure.isElevatorAtHome()){
-            elevator.motor1.setPosition(0);
-            elevator.motor2.setPosition(0);
-        }
-        else {
-            
-        }
+          return true;
+    } else {
+      return false;
     }
+  }
+      public Command resetEncoders(){
+        return Commands.runOnce(() -> {
+                if (canResetEncoders()){
+                  elevator.motor1.setPosition(0);
+                  elevator.motor2.setPosition(0);
+            }
+        });
+    }
+
 }
+
