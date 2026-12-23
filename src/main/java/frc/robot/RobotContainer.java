@@ -47,17 +47,16 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-   
     joy.x().onTrue(resetEncoders());
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
-    
+    joy.leftTrigger().toggleOnTrue(superstructure.setRising());
+    joy.rightTrigger().toggleOnTrue(superstructure.setFalling());
+    joy.leftBumper().toggleOnTrue(superstructure.setExtending());
+    joy.rightBumper().toggleOnTrue(superstructure.setRetracting());
   }
 
 
       public boolean canResetEncoders(){
-        if (elevator.isElevatorAtHome()){
+        if (elevator.isElevatorAtHome() && endeffector.isArmAtHome()){
           return true;
     } else {
       return false;
@@ -67,6 +66,7 @@ public class RobotContainer {
         return Commands.runOnce(() -> {
                 if (canResetEncoders()){
                   elevator.reset();
+                  endeffector.reset();
             }
         });
     }
