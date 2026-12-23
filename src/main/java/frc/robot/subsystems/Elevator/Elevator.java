@@ -48,7 +48,7 @@ public class Elevator extends SubsystemBase{
 
     public WantedState wantedState = WantedState.STOWED;
     public CurrentState currentState = CurrentState.STOWED;
-
+    public double startingPosition = 0;
     public double targetPosition = 24;
     public double toleranceTargetPosition = 0.5;
     public double tolerancevelocityRPS = 5;
@@ -144,8 +144,8 @@ public class Elevator extends SubsystemBase{
                 motor2.setControl(motor2request.withPosition(targetPosition));
                 break;
             case MOVINGDOWN:
-                motor1.setControl(motor1request.withPosition(0));
-                motor2.setControl(motor2request.withPosition(0));
+                motor1.setControl(motor1request.withPosition(startingPosition));
+                motor2.setControl(motor2request.withPosition(startingPosition));
                 break;
         }
     }

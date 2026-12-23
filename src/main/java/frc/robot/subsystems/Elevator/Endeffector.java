@@ -7,6 +7,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.NeutralModeValue;
 
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
@@ -30,9 +31,9 @@ public class Endeffector extends SubsystemBase{
         MOVINGUP,
         MOVINGDOWN
     }
-    public WantedState wantedstate = WantedState.STOWED;
+    public WantedState wantedState = WantedState.STOWED;
     public CurrentState currentState = CurrentState.STOWED;
-
+    public double startingPositionDegreesToRotations = 0; // 0/360
     public double targetPositionDegreesToRotations = 0.25; // 90/360
     public double tolerancePositionDegreestoRotations = 5/360;
 
@@ -48,7 +49,9 @@ public class Endeffector extends SubsystemBase{
     }
     @Override 
     public void periodic(){
-
+        SmartDashboard.putNumber("ArmMotor", armMotor.getPosition().getValueAsDouble());
+        handleStates();
+        applyStates();
     }
     public void reset(){
         armMotor.setPosition(0);
@@ -62,6 +65,47 @@ public class Endeffector extends SubsystemBase{
     public boolean isArmAtTargetPosition(){
         return Math.abs((armMotor.getPosition().getValueAsDouble() - targetPositionDegreesToRotations)) < tolerancePositionDegreestoRotations;
     }
+    public void handleStates(){
+        switch (wantedState){
+            case STOWED:
+                break;
+            case HOLDING:
+                break;
+            case MOVINGUP:
+                break;
+            case MOVINGDOWN:
+                break;  
+        }
+    }
+    public void applyStates(){
+        switch (currentState){
+            case STOWED:
+                armMotor.setVoltage(0);
+                break;
+            case HOLDING:
+                armMotor.setControl(armMotorRequest.withPosition(targetPositionDegreesToRotations));
+                break;
+            case MOVINGUP:
+                armMotor.setControl(armMotorRequest.withPosition(targetPositionDegreesToRotations));
+                break;
+            case MOVINGDOWN:
+                armMotor.setControl(armMotorRequest.withPosition(startingPositionDegreesToRotations));
+                break;  
+        }
+        }
+    public void requestStowed(){
+        wantedState = WantedState.STOWED;
+    }
+    public void requestHolding(){
+        wantedState = WantedState.HOLDING;
+    }
+    public void requestMovingUp(){
+        wantedState = WantedState.MOVINGUP;
+    }
+    public void requestMovingDown(){
+        wantedState = WantedState.MOVINGDOWN;
+    }
+    }
 
 
 
@@ -85,4 +129,3 @@ public class Endeffector extends SubsystemBase{
 
 
 
-}
