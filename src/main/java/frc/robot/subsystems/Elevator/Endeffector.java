@@ -33,8 +33,8 @@ public class Endeffector extends SubsystemBase{
     public WantedState wantedstate = WantedState.STOWED;
     public CurrentState currentState = CurrentState.STOWED;
 
-    public double targetPositionDegrees = 90;
-    public double tolerancePositionDegrees = 5;
+    public double targetPositionDegreesToRotations = 0.25; // 90/360
+    public double tolerancePositionDegreestoRotations = 5/360;
 
     public Endeffector(){
         slot0armMotorConfigs.kP = 0.12;
@@ -46,8 +46,22 @@ public class Endeffector extends SubsystemBase{
 
         armMotor.setPosition(0);
     }
+    @Override 
+    public void periodic(){
 
-
+    }
+    public void reset(){
+        armMotor.setPosition(0);
+    }
+    public boolean isArmAtHome(){
+        return Math.abs((armMotor.getPosition().getValueAsDouble())) < tolerancePositionDegreestoRotations;
+    }
+    public double getArmMotorPosition(){
+        return armMotor.getPosition().getValueAsDouble();
+    }
+    public boolean isArmAtTargetPosition(){
+        return Math.abs((armMotor.getPosition().getValueAsDouble() - targetPositionDegreesToRotations)) < tolerancePositionDegreestoRotations;
+    }
 
 
 

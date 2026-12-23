@@ -98,7 +98,7 @@ public class Elevator extends SubsystemBase{
         applyStates();
     }
     public boolean isElevatorAtHome(){
-        return Math.abs((motor1.getPosition().getValueAsDouble()) - 0) < toleranceTargetPosition;
+        return Math.abs((motor1.getPosition().getValueAsDouble())) < toleranceTargetPosition;
     }
     public double getMotor1Position(){
         return motor1.getPosition().getValueAsDouble();
@@ -162,9 +162,4 @@ public class Elevator extends SubsystemBase{
     public void requestMovingDown(){
         wantedState = WantedState.MOVINGDOWN;
     }
-
-
-
-
-
 }
