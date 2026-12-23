@@ -51,9 +51,7 @@ public class Elevator extends SubsystemBase{
 
     public double targetPosition = 24;
     public double toleranceTargetPosition = 0.5;
-    public static void main(String[] args) {
-        
-    } double tolerancevelocityRPS = 5;
+    public double tolerancevelocityRPS = 5;
     private static final double gearRatio = 5.0;
     private static final double drumDiamaterInches = 1.75;
     private static final double cascadeMultiplier = 2.0;
@@ -89,6 +87,8 @@ public class Elevator extends SubsystemBase{
         motor1.getConfigurator().apply(motor1configs);
         motor2.getConfigurator().apply(motor2configs);
         
+        motor1.setPosition(0);
+        motor2.setPosition(0);
     }
     @Override 
     public void periodic(){

@@ -22,4 +22,7 @@ public final class Constants {
     public static final int kmotor2id = 2;
 
   }
+  public static class endEffectorConstants{
+    public static final int kmotor3id = 3;
+  }
 }
