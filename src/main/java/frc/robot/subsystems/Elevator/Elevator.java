@@ -96,7 +96,6 @@ public class Elevator extends SubsystemBase{
         SmartDashboard.putNumber("Motor2", motor2.getPosition().getValueAsDouble());
         handleStates();
         applyStates();
-
     }
     private void handleStates(){
         switch(wantedState){

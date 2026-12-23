@@ -40,7 +40,7 @@ public class Superstructure extends SubsystemBase{
         handleStates();
         applyStates();
     }
-    public boolean iElevatorAtHome(){
+    public boolean isElevatorAtHome(){
         return Math.abs((elevator.motor1.getPosition().getValueAsDouble()) - 0) < elevator.toleranceTargetPosition;
     }
     public double getMotor1Position(){
@@ -82,6 +82,10 @@ public class Superstructure extends SubsystemBase{
                 break;
             case FALLING:
                 elevator.requestMovingDown();
+
+                if (isElevatorAtHome()){
+                    elevator.requestStowed();
+                }
                 break;
             case EXTENDING:
                 break;
@@ -109,7 +113,7 @@ public class Superstructure extends SubsystemBase{
             requestIdle();
         });
     }
-
+    
 
 
 
