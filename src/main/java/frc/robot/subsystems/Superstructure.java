@@ -79,12 +79,16 @@ public class Superstructure extends SubsystemBase{
                 break;
             case RISING:
                 elevator.requestMovingUp();
+
+                if (isElevatorAtTargetPosition()){
+                    elevator.requestHolding();
+                }
                 break;
             case FALLING:
                 elevator.requestMovingDown();
 
                 if (isElevatorAtHome()){
-                    setIdle();
+                    requestIdle();
                 }
                 break;
             case EXTENDING:
