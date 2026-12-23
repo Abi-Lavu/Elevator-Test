@@ -35,7 +35,7 @@ public class Endeffector extends SubsystemBase{
     public CurrentState currentState = CurrentState.STOWED;
     public double startingPositionDegreesToRotations = 0; // 0/360
     public double targetPositionDegreesToRotations = 0.25; // 90/360
-    public double tolerancePositionDegreestoRotations = 5/360;
+    public double tolerancePositionDegreestoRotations = 5.0/360;
 
     public Endeffector(){
         slot0armMotorConfigs.kP = 0.12;
