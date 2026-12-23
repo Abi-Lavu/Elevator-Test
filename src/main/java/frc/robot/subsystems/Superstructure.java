@@ -65,24 +65,39 @@ public class Superstructure extends SubsystemBase{
         switch (currentState){
             case IDLE:
                 elevator.requestStowed();
+                endeffector.requestStowed();
                 break;
             case RISING:
+                if (endeffector.isArmAtHome()){
                 elevator.requestMovingUp();
-
-                if (elevator.isElevatorAtTargetPosition()){
-                    elevator.requestHolding();
+                    if (elevator.isElevatorAtTargetPosition()){
+                        elevator.requestHolding();
+                    }
                 }
                 break;
             case FALLING:
+                if (endeffector.isArmAtHome()){
                 elevator.requestMovingDown();
-
-                if (elevator.isElevatorAtHome()){
-                    requestIdle();
+                    if (elevator.isElevatorAtHome()){
+                        requestIdle();
+                    }
                 }
                 break;
             case EXTENDING:
+                if (elevator.isElevatorAtTargetPosition()){
+                endeffector.requestMovingUp();
+                    if (endeffector.isArmAtTargetPosition()){
+                        endeffector.requestHolding();
+                    }
+                }
                 break;
             case RETRACTING:
+                if (elevator.isElevatorAtTargetPosition()){
+                endeffector.requestMovingDown();
+                    if (endeffector.isArmAtHome()){
+                        endeffector.requestStowed();
+                    }
+                }
                 break;
         }
     }

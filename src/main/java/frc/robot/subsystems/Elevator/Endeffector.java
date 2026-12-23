@@ -68,12 +68,16 @@ public class Endeffector extends SubsystemBase{
     public void handleStates(){
         switch (wantedState){
             case STOWED:
+                currentState = currentState.STOWED;
                 break;
             case HOLDING:
+                currentState = currentState.HOLDING;
                 break;
             case MOVINGUP:
+                currentState = currentState.MOVINGUP;
                 break;
             case MOVINGDOWN:
+                currentState = currentState.MOVINGDOWN;
                 break;  
         }
     }
