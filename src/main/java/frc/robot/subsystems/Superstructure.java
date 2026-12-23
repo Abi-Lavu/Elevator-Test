@@ -84,7 +84,7 @@ public class Superstructure extends SubsystemBase{
                 elevator.requestMovingDown();
 
                 if (isElevatorAtHome()){
-                    elevator.requestStowed();
+                    setIdle();
                 }
                 break;
             case EXTENDING:
@@ -111,6 +111,26 @@ public class Superstructure extends SubsystemBase{
     public Command setIdle(){
         return Commands.runOnce(() -> {
             requestIdle();
+        });
+    }
+    public Command setRising(){
+        return Commands.runOnce(() -> {
+            requestRising();
+        });
+    }
+    public Command setFalling(){
+        return Commands.runOnce(() -> {
+            requestFalling();
+        });
+    }
+    public Command setExtending(){
+        return Commands.runOnce(() -> {
+            requestExtending();
+        });
+    }
+    public Command setRetracting(){
+        return Commands.runOnce(() -> {
+            requestRetracting();
         });
     }
     
