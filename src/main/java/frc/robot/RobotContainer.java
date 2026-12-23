@@ -58,7 +58,7 @@ public class RobotContainer {
 
 
       public boolean canResetEncoders(){
-        if (superstructure.isElevatorAtHome()){
+        if (elevator.isElevatorAtHome()){
           return true;
     } else {
       return false;
@@ -67,8 +67,7 @@ public class RobotContainer {
       public Command resetEncoders(){
         return Commands.runOnce(() -> {
                 if (canResetEncoders()){
-                  elevator.motor1.setPosition(0);
-                  elevator.motor2.setPosition(0);
+                  elevator.reset();
             }
         });
     }

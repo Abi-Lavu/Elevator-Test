@@ -40,18 +40,7 @@ public class Superstructure extends SubsystemBase{
         handleStates();
         applyStates();
     }
-    public boolean isElevatorAtHome(){
-        return Math.abs((elevator.motor1.getPosition().getValueAsDouble()) - 0) < elevator.toleranceTargetPosition;
-    }
-    public double getMotor1Position(){
-        return elevator.motor1.getPosition().getValueAsDouble();
-    }
-    public double getMotor2Position(){
-        return elevator.motor2.getPosition().getValueAsDouble();
-    }
-    public boolean isElevatorAtTargetPosition(){
-        return Math.abs((elevator.motor1.getPosition().getValueAsDouble() - elevator.targetPosition)) < elevator.toleranceTargetPosition;
-    }
+
 
     private void handleStates(){
         switch (wantedState){
@@ -80,14 +69,14 @@ public class Superstructure extends SubsystemBase{
             case RISING:
                 elevator.requestMovingUp();
 
-                if (isElevatorAtTargetPosition()){
+                if (elevator.isElevatorAtTargetPosition()){
                     elevator.requestHolding();
                 }
                 break;
             case FALLING:
                 elevator.requestMovingDown();
 
-                if (isElevatorAtHome()){
+                if (elevator.isElevatorAtHome()){
                     requestIdle();
                 }
                 break;

@@ -17,8 +17,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 
 public class Elevator extends SubsystemBase{
-    public final TalonFX motor1 = new TalonFX(Constants.elevatorConstants.kmotor1id);
-    public final TalonFX motor2 = new TalonFX(Constants.elevatorConstants.kmotor2id);
+    private final TalonFX motor1 = new TalonFX(Constants.elevatorConstants.kmotor1id);
+    private final TalonFX motor2 = new TalonFX(Constants.elevatorConstants.kmotor2id);
 
     TalonFXConfiguration motor1configs = new TalonFXConfiguration();
     TalonFXConfiguration motor2configs = new TalonFXConfiguration();
@@ -96,6 +96,22 @@ public class Elevator extends SubsystemBase{
         SmartDashboard.putNumber("Motor2", motor2.getPosition().getValueAsDouble());
         handleStates();
         applyStates();
+    }
+    public boolean isElevatorAtHome(){
+        return Math.abs((motor1.getPosition().getValueAsDouble()) - 0) < toleranceTargetPosition;
+    }
+    public double getMotor1Position(){
+        return motor1.getPosition().getValueAsDouble();
+    }
+    public double getMotor2Position(){
+        return motor2.getPosition().getValueAsDouble();
+    }
+    public boolean isElevatorAtTargetPosition(){
+        return Math.abs((motor1.getPosition().getValueAsDouble() - targetPosition)) < toleranceTargetPosition;
+    }
+    public void reset(){
+        motor1.setPosition(0);
+        motor2.setPosition(0);
     }
     private void handleStates(){
         switch(wantedState){
